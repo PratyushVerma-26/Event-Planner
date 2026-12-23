@@ -83,4 +83,47 @@ WEB-MiniProject/
 
 1. Download or clone the repository:
    ```bash
-   git clone https://github.com/pratyushverma2005-debug/Event-Planner.git
+   git clone https://github.com/PratyushVerma-26/Event-Planner.git
+   cd Event-Planner
+   ```
+
+---
+
+## ⚡ Quickstart
+
+No build tools or package installation are required.
+
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/PratyushVerma-26/Event-Planner.git
+   ```
+2. Open the project directory:
+   ```bash
+   cd Event-Planner
+   ```
+3. Open `Landing/index.html` in a web browser.
+
+For a local server, run:
+
+```bash
+cd Landing
+python3 -m http.server 8000
+```
+
+Then visit `http://localhost:8000/index.html`.
+
+---
+
+## ▶️ Starting Process
+
+1. Start the local server from the `Landing` folder.
+2. Open `http://localhost:8000/index.html` in your browser.
+3. Use the navigation bar to browse the home page, events, organiser section, gallery, and contact page.
+4. Submit event registration details from the Event Registration page.
+5. Use `Ctrl+C` in the terminal to stop the local server.
+
+---
+
+## 👥 Authors
+
+**Pratyush Verma**
