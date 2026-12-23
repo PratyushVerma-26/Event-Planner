@@ -256,49 +256,143 @@
           Created by <span>Planners</span> | All rights reserved
         </div>
     </section>
-<div id="chatbot-container" style="display: none;">
-    <div id="chatbot-header">Chat with Us</div>
-    <div id="chatbot-messages"></div>
-    <input type="text" id="chatbot-input" placeholder="Type your message..." />
-    <button onclick="sendMessage()">Send</button>
+
+<!-- Chatbot Window -->
+<div id="chatbot-container">
+    <div id="chatbot-header">
+        <span>PlanX Assistant</span>
+        <button id="chatbot-close" type="button">&times;</button>
+    </div>
+
+    <div id="chatbot-messages">
+        <div class="bot-message">
+            Hello! Welcome to PlanX. How can I help you plan your event?
+        </div>
+    </div>
+
+    <div id="chatbot-input-area">
+        <input
+            type="text"
+            id="chatbot-input"
+            placeholder="Type your message..."
+            autocomplete="off"
+        />
+        <button id="chatbot-send" type="button">Send</button>
+    </div>
 </div>
 
 <!-- Floating Chatbot Button -->
-<button id="chatbot-toggle" onclick="toggleChatbot()">💬 Chat</button>
-<scrpit>
-const chatbotResponses = {
-    "hi": "Hello! How can I assist you?",
-    "hello": "Hi there! Need help with event registration?",
-    "how to register": "Go to the event page and fill out the form to register.",
-    "upcoming events": "Check the 'Upcoming Events' page for all upcoming events.",
-    "where is the event": "You can find event locations in the event details section.",
-    "thank you": "You're welcome! Have a great day!",
-    "bye": "Goodbye! Feel free to ask anytime."
-};
+<button id="chatbot-toggle" type="button"> Chat</button>
 
-function toggleChatbot() {
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
     const chatbot = document.getElementById("chatbot-container");
-    if (chatbot.style.display === "none" || chatbot.style.display === "") {
-        chatbot.style.display = "block";
-    } else {
-        chatbot.style.display = "none";
+    const toggleButton = document.getElementById("chatbot-toggle");
+    const closeButton = document.getElementById("chatbot-close");
+    const sendButton = document.getElementById("chatbot-send");
+    const inputField = document.getElementById("chatbot-input");
+    const chatMessages = document.getElementById("chatbot-messages");
+
+    // Chatbot responses
+    const chatbotResponses = {
+        "hi": "Hello! How can I assist you?",
+        "hello": "Hi there! Welcome to PlanX.",
+        "hey": "Hey! How can I help you?",
+        "how to register": "Go to the Events page, select your preferred event and fill out the registration form.",
+        "register": "You can register by visiting the Events page and selecting an event.",
+        "Registration": "To register, please visit the Events page and choose an event to sign up for.",
+        "upcoming events": "Visit the Upcoming Events section to explore the events.",
+        "events": "We have concerts, DJ nights, comedy shows and much more!",
+        "Events": "You can find a list of events in the Upcoming Events section.",
+        "where is the event": "You can find the venue in the event details section.",
+        "contact": "You can contact our team through the Contact Us page.",
+        "thank you": "You're welcome! Have a great day!",
+        "thanks": "You're welcome!",
+        "bye": "Goodbye! Feel free to ask us anytime.",
+        "Tell me about the event": "You can find detailed information about each event in the Upcoming Events section.",
+        "Tell me about the venue": "The venue details are provided in the event information section.",
+        "Tell me about the registration process": "To register for an event, please visit the Events page, select your preferred event, and fill out the registration form.",
+        "Tell me about the contact information": "You can reach out to us through the Contact Us page for any inquiries or assistance."
+    };
+
+    // Open chatbot
+    function openChatbot() {
+        chatbot.style.display = "flex";
+        toggleButton.style.display = "none";
+        inputField.focus();
     }
-}
-function sendMessage() {
-    let inputField = document.getElementById("chatbot-input");
-    let message = inputField.value.toLowerCase().trim();
-    
-    let response = chatbotResponses[message] || "Sorry, I don't understand. Try asking something else!";
-    
-    let chatMessages = document.getElementById("chatbot-messages");
-    chatMessages.innerHTML += `<div><strong>You:</strong> ${message}</div>`;
-    chatMessages.innerHTML += `<div><strong>Bot:</strong> ${response}</div>`;
-    
-    inputField.value = "";
-    chatMessages.scrollTop = chatMessages.scrollHeight;
-}
-toggleChatbot()
-sendMessage();
+
+    // Close chatbot
+    function closeChatbot() {
+        chatbot.style.display = "none";
+        toggleButton.style.display = "block";
+    }
+
+    // Display messages safely
+    function addMessage(message, sender) {
+        const messageElement = document.createElement("div");
+
+        messageElement.classList.add(
+            sender === "user" ? "user-message" : "bot-message"
+        );
+
+        messageElement.textContent = message;
+
+        chatMessages.appendChild(messageElement);
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+    // Find a response
+    function getBotResponse(message) {
+
+        if (chatbotResponses[message]) {
+            return chatbotResponses[message];
+        }
+
+        // Partial keyword matching
+        for (const keyword in chatbotResponses) {
+            if (message.includes(keyword)) {
+                return chatbotResponses[keyword];
+            }
+        }
+
+        return "Sorry, I didn't understand that. You can ask me about events, registration, venues or contact information.";
+    }
+
+    // Send message
+    function sendMessage() {
+
+        const message = inputField.value.trim().toLowerCase();
+
+        if (message === "") {
+            return;
+        }
+
+        addMessage(message, "user");
+
+        const response = getBotResponse(message);
+
+        setTimeout(function () {
+            addMessage(response, "bot");
+        }, 400);
+
+        inputField.value = "";
+    }
+
+    // Event listeners
+    toggleButton.addEventListener("click", openChatbot);
+    closeButton.addEventListener("click", closeChatbot);
+    sendButton.addEventListener("click", sendMessage);
+
+    // Send message using Enter key
+    inputField.addEventListener("keydown", function (event) {
+        if (event.key === "Enter") {
+            sendMessage();
+        }
+    });
+
+});
 </script>
 </body>
 </html>
